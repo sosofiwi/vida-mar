@@ -1,0 +1,345 @@
+/* ==========================================================================
+   1. CONFIGURAÇÕES GERAIS E FUNDO ANIMADO (GIF)
+   ========================================================================== */
+@font-face {
+    font-family: "Beach-Party";
+    src: url('fontes/Beach-Party.ttf');
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: #ffffff;
+    min-height: 100vh;
+    overflow-x: hidden;
+    
+    background-image: url('imagens/oceano.gif');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    position: relative;
+}
+
+/* ==========================================================================
+   2. CABEÇALHO E TÍTULO
+   ========================================================================== */
+#cabecalho-principal {
+    display: flex;
+    justify-content: center;
+    padding: 2.5rem;
+}
+
+.titulo-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    background: rgba(255, 255, 255, 0.06);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    padding: 1rem 3.5rem;
+    border-radius: 50px;
+    box-shadow: 0 10px 32px rgba(0, 0, 0, 0.2);
+}
+
+#titulo {
+    font-family: "Beach-Party", sans-serif;
+    font-size: 4rem;
+    color: #ffffff;
+    text-shadow: 3px 3px 15px rgba(0, 0, 0, 0.5);
+    letter-spacing: 2px;
+}
+
+#star {
+    width: 65px;
+    height: auto;
+    animation: girar 20s linear infinite;
+}
+
+/* ==========================================================================
+   3. LAYOUT DO CONTEÚDO E CARDS (ALTA TRANSPARÊNCIA)
+   ========================================================================== */
+.conteudo-principal {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5rem;
+    padding: 2rem;
+    padding-bottom: 160px; 
+}
+
+.cards-container {
+    display: flex;
+    justify-content: center;
+    gap: 3rem;
+    max-width: 1100px;
+    width: 100%;
+    z-index: 3;
+}
+
+.card-info {
+    flex: 1;
+    background: rgba(2, 15, 34, 0.25); 
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 24px;
+    padding: 2.5rem;
+    font-size: 1.15rem;
+    line-height: 1.7;
+    text-align: justify;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+    transition: all 0.4s ease;
+}
+
+.card-info:hover {
+    transform: translateY(-5px);
+    background: rgba(2, 15, 34, 0.4);
+    border-color: #16B97A;
+}
+
+/* ==========================================================================
+   4. SEÇÃO PROJETO TAMAR
+   ========================================================================== */
+.secao-tamar {
+    width: 100%;
+    max-width: 950px;
+    z-index: 3;
+}
+
+.card-tamar {
+    display: flex;
+    background: rgba(2, 15, 34, 0.3);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border: 1px solid rgba(22, 185, 122, 0.25);
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+}
+
+.tamar-conteudo {
+    flex: 1.2;
+    padding: 3rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.tamar-conteudo h2 {
+    font-size: 2.2rem;
+    color: #16B97A;
+    margin-bottom: 1rem;
+}
+
+.tamar-conteudo p {
+    font-size: 1.1rem;
+    line-height: 1.6;
+    margin-bottom: 2rem;
+    color: #e0e0e0;
+}
+
+.btn-tamar {
+    align-self: flex-start;
+    background: #16B97A;
+    color: #fff;
+    text-decoration: none;
+    padding: 0.8rem 2rem;
+    border-radius: 50px;
+    font-weight: bold;
+    text-transform: uppercase;
+    transition: all 0.3s ease;
+    box-shadow: 0 5px 15px rgba(22, 185, 122, 0.2);
+}
+
+.btn-tamar:hover {
+    background: #086972;
+    transform: translateX(4px);
+}
+
+.tamar-imagem {
+    flex: 0.8;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255, 255, 255, 0.02); 
+    padding: 2rem;
+}
+
+.logo-tamar-img {
+    width: 80%;
+    max-width: 190px;
+    height: auto;
+    object-fit: contain;
+    filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.3));
+}
+
+/* ==========================================================================
+   5. FAUNA MARINHA LATERAIS (FIXOS NA TELA)
+   ========================================================================== */
+#tarta-esq {
+    position: fixed;
+    left: -2vw;
+    top: 25vh;
+    width: 18vw;
+    max-width: 250px;
+    z-index: 1;
+    pointer-events: none;
+}
+
+#tarta-dir {
+    position: fixed;
+    right: -1vw;
+    top: 15vh;
+    width: 20vw;
+    max-width: 270px;
+    z-index: 1;
+    pointer-events: none;
+}
+
+#agua-viva {
+    position: fixed;
+    left: 3vw;
+    bottom: 25vh;
+    width: 7vw;
+    max-width: 90px;
+    opacity: 0.95; 
+    z-index: 1;
+    pointer-events: none;
+}
+
+#baleia-fundo {
+    position: fixed;
+    right: 5vw;
+    bottom: 30vh;
+    width: 22vw;
+    max-width: 300px;
+    opacity: 0.7; 
+    z-index: -1;
+    pointer-events: none;
+}
+
+/* ==========================================================================
+   6. RODAPÉ INTEGRADO MINIMALISTA
+   ========================================================================== */
+#chao-do-mar {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 60px;
+    z-index: 4;
+    pointer-events: none;
+    background: linear-gradient(transparent, rgba(2, 15, 34, 0.9)); 
+}
+
+#imagem-alga {
+    position: absolute;
+    bottom: 5px;
+    left: 5vw;
+    width: 55px;
+    height: auto;
+    z-index: 5;
+    filter: drop-shadow(2px 2px 4px rgba(0,0,0,0.4));
+}
+
+#cara {
+    position: absolute;
+    bottom: 5px;
+    right: 15vw;
+    width: 55px;
+    height: auto;
+    z-index: 5;
+    filter: drop-shadow(0 2px 3px rgba(0,0,0,0.5));
+    animation: andarCaranguejo 8s ease-in-out infinite alternate;
+}
+
+/* ==========================================================================
+   7. SISTEMA DE BOLHAS E ANIMAÇÕES
+   ========================================================================== */
+@keyframes girar {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+.animar-flutuar {
+    animation: flutuarOceano 5s ease-in-out infinite alternate;
+}
+
+@keyframes flutuarOceano {
+    0% { transform: translateY(0px) rotate(0deg); }
+    100% { transform: translateY(-15px) rotate(3deg); }
+}
+
+@keyframes andarCaranguejo {
+    0% { transform: translateX(0) scaleX(1); }
+    49% { transform: translateX(-120px) scaleX(1); }
+    50% { transform: translateX(-120px) scaleX(-1); }
+    100% { transform: translateX(0) scaleX(-1); }
+}
+
+.container-bolhas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    pointer-events: none;
+}
+
+.bolha-img {
+    position: absolute;
+    bottom: -60px;
+    opacity: 0;
+    animation: subida 15s infinite linear;
+}
+
+.b1 { left: 15%; width: 35px; animation-duration: 9s; }
+.b2 { left: 45%; width: 50px; animation-duration: 14s; animation-delay: 2s; }
+.b3 { left: 70%; width: 25px; animation-duration: 11s; animation-delay: 4s; }
+.b4 { left: 85%; width: 45px; animation-duration: 13s; animation-delay: 1s; }
+
+@keyframes subida {
+    0% { transform: translateY(0) scale(0.8); opacity: 0; }
+    10% { opacity: 0.3; }
+    90% { opacity: 0.3; }
+    100% { transform: translateY(-110vh) scale(1.1); opacity: 0; }
+}
+
+/* ==========================================================================
+   8. RESPONSIVIDADE (MOBILE / TELAS PEQUENAS)
+   ========================================================================== */
+@media (max-width: 900px) {
+    #titulo { font-size: 2.2rem; }
+    .titulo-wrapper { padding: 0.8rem 1.5rem; }
+    
+    .cards-container {
+        flex-direction: column;
+        gap: 1.5rem;
+    }
+    
+    .card-tamar {
+        flex-direction: column;
+    }
+    
+    .tamar-imagem {
+        height: 180px;
+        order: -1; 
+    }
+
+    .tamar-conteudo { padding: 1.5rem; }
+
+    #tarta-esq, #tarta-dir, #agua-viva, #baleia-fundo {
+        display: none;
+    }
+    
+    #chao-do-mar { height: 50px; }
+    #imagem-alga, #cara { width: 40px; }
+}
